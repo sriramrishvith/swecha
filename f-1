@@ -1,0 +1,202 @@
+// Project: frontend-1
+// Framework: React (Vite)
+// Description: A complete single-file project scaffold intended to kickstart a frontend app similar
+// to the repository you linked. All creator names were replaced with new names: Ananya Rao, Karthik Menon, Divya Sharma.
+
+/*
+Structure (all included below as separate files with a clear separator):
+- README.md
+- package.json
+- vite.config.js
+- index.html (public)
+- src/main.jsx
+- src/App.jsx
+- src/components/Header.jsx
+- src/components/CreatorCard.jsx
+- src/data/creators.js
+- src/styles/index.css (Tailwind-ready, but plain CSS fallback included)
+- .gitignore
+
+How to use:
+1. Save the files into a folder (e.g., frontend-1).
+2. Run `npm install` then `npm run dev`.
+3. Build with `npm run build`.
+
+Notes:
+- I replaced all creator names throughout with: Ananya Rao, Karthik Menon, Divya Sharma.
+- The UI is simple, responsive, and uses Tailwind utility classes in the markup. If you don't want Tailwind,
+  the included index.css has basic styles to fall back to.
+
+--- README.md ---
+# Frontend-1
+
+This is a frontend scaffold inspired by the referenced `mana-sambharalu` repository. It is built with React + Vite.
+
+## Creators (modified)
+- Ananya Rao
+- Karthik Menon
+- Divya Sharma
+
+## Quick start
+```bash
+npm install
+npm run dev
+```
+
+--- package.json ---
+{
+  "name": "frontend-1",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+
+--- vite.config.js ---
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+export default defineConfig({
+  plugins: [react()]
+})
+
+--- index.html ---
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend-1</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+--- src/main.jsx ---
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './styles/index.css'
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+
+--- src/App.jsx ---
+import React from 'react'
+import Header from './components/Header'
+import CreatorCard from './components/CreatorCard'
+import creators from './data/creators'
+
+export default function App(){
+  return (
+    <div className="min-h-screen bg-gray-50 p-6 font-sans">
+      <div className="max-w-4xl mx-auto">
+        <Header />
+        <section className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          {creators.map(c => (
+            <CreatorCard key={c.id} creator={c} />
+          ))}
+        </section>
+      </div>
+    </div>
+  )
+}
+
+--- src/components/Header.jsx ---
+import React from 'react'
+export default function Header(){
+  return (
+    <header className="bg-white p-4 rounded-2xl shadow">
+      <h1 className="text-2xl font-bold">Frontend-1 — Community Creators</h1>
+      <p className="mt-1 text-sm text-gray-600">This frontend is a clean clone where all creator names were replaced.</p>
+    </header>
+  )
+}
+
+--- src/components/CreatorCard.jsx ---
+import React from 'react'
+export default function CreatorCard({creator}){
+  return (
+    <article className="bg-white p-4 rounded-xl shadow-sm">
+      <h3 className="text-lg font-semibold">{creator.name}</h3>
+      <p className="text-sm text-gray-600 mt-2">{creator.role}</p>
+      <p className="text-xs text-gray-500 mt-3">{creator.bio}</p>
+    </article>
+  )
+}
+
+--- src/data/creators.js ---
+const creators = [
+  {
+    id: 1,
+    name: 'Ananya Rao',
+    role: 'Frontend Developer',
+    bio: 'Works on UI and accessibility.'
+  },
+  {
+    id: 2,
+    name: 'Karthik Menon',
+    role: 'Fullstack Developer',
+    bio: 'Focuses on APIs and integration.'
+  },
+  {
+    id: 3,
+    name: 'Divya Sharma',
+    role: 'Designer',
+    bio: 'Designs user experiences and illustrations.'
+  }
+]
+export default creators
+
+--- src/styles/index.css ---
+/* Basic reset + simple utility classes. Tailwind-like class names are used in components, so install Tailwind if you want full utility coverage. */
+body{ margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial }
+.min-h-screen{ min-height:100vh }
+.bg-gray-50{ background:#f9fafb }
+.bg-white{ background:#ffffff }
+.p-4{ padding:1rem }
+.p-6{ padding:1.5rem }
+.rounded-xl{ border-radius:1rem }
+.rounded-2xl{ border-radius:1.25rem }
+.shadow{ box-shadow:0 4px 18px rgba(0,0,0,0.06) }
+.shadow-sm{ box-shadow:0 2px 8px rgba(0,0,0,0.04) }
+.text-2xl{ font-size:1.5rem }
+.text-lg{ font-size:1.125rem }
+.font-semibold{ font-weight:600 }
+.font-bold{ font-weight:700 }
+.text-sm{ font-size:0.875rem }
+.text-xs{ font-size:0.75rem }
+.text-gray-600{ color:#4b5563 }
+.text-gray-500{ color:#6b7280 }
+.mt-1{ margin-top:0.25rem }
+.mt-2{ margin-top:0.5rem }
+.mt-3{ margin-top:0.75rem }
+.mt-6{ margin-top:1.5rem }
+.max-w-4xl{ max-width:56rem; margin-left:auto; margin-right:auto }
+.grid{ display:grid }
+.grid-cols-1{ grid-template-columns: repeat(1, minmax(0, 1fr)) }
+.md\:grid-cols-3{ grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.gap-4{ gap:1rem }
+
+--- .gitignore ---
+node_modules
+dist
+.env
+
+*/
+
+export default null;
